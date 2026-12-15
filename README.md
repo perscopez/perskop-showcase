@@ -141,9 +141,10 @@ The gateway is published on `127.0.0.1` only.
 
 ## Built with AI coding tools — my role
 
-I designed and directed this project and built it with AI coding assistants
-(Claude Code and Codex): I set the architecture, requirements and security
-rules, and reviewed and tested the changes.
+Built with AI coding tools (Claude Code and Codex); they wrote most of the code.
+I defined the requirements and safety rules (for example, that risky actions
+need explicit approval), tested the system in daily use, reported bugs and
+checked the fixes.
 
 ## License
 
