@@ -3,9 +3,9 @@
 **A self-hosted, single-user AI assistant gateway: one shared memory and one approval-gated, sandboxed execution layer behind Telegram, desktop, CLI and web clients.**
 
 One small gateway keeps memory, tasks,
-mail and calendar in SQLite and routes each request to an AI CLI you are
-already logged into (Codex, Cursor Agent, OpenCode, Antigravity) or to any
-OpenAI-compatible endpoint. Telegram, a desktop app, a CLI and a web panel all
+mail and calendar in SQLite and routes requests to built-in tools, to an AI
+CLI you are already logged into (Codex, Cursor Agent, OpenCode, Antigravity)
+or to any OpenAI-compatible endpoint, with provider fallback. Telegram, a desktop app, a CLI and a web panel all
 talk to the same gateway, so they share one memory.
 
 > **Status: prototype.** No screenshots or hosted demo. I use it as a personal tool and it is still changing.
@@ -110,9 +110,9 @@ curl -H "Authorization: Bearer $PERSKOP_API_TOKEN" http://127.0.0.1:8787/api/sta
 Tests:
 
 ```bash
-cd services/gateway && npm test                   # 147 tests
-cd services/sandbox-executor && npm test          # 12 tests
-cd services/provider-egress-proxy && npm test     # 8 tests
+(cd services/gateway && npm test)                 # 147 tests
+(cd services/sandbox-executor && npm test)        # 12 tests
+(cd services/provider-egress-proxy && npm test)   # 8 tests
 ```
 
 Desktop app: see [apps/perskop-desktop/README.md](apps/perskop-desktop/README.md).
