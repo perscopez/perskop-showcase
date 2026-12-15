@@ -1,6 +1,6 @@
 # perskop
 
-**A self-hosted, single-user AI assistant gateway: one shared memory and one approval-gated, sandboxed execution layer behind Telegram, desktop, CLI and web clients.**
+**A self-hosted, single-user AI assistant gateway: one shared memory behind Telegram, desktop, CLI and web clients, with approval gates and a Docker sandbox for work sent to the sandbox executor.**
 
 One small gateway keeps memory, tasks,
 mail and calendar in SQLite and routes requests to built-in tools, to an AI
@@ -23,7 +23,7 @@ talk to the same gateway, so they share one memory.
   outgoing mail need an explicit approval that is bound to a hash of the
   canonical (RFC 8785 JCS) payload, so an approved action cannot be swapped for
   a different one.
-- **Sandboxed execution**: coding/shell work runs in short-lived Docker
+- **Sandboxed execution**: coding and shell work sent to the sandbox executor runs in short-lived Docker
   containers (read-only root, all capabilities dropped, resource limits,
   internal network only) with outbound traffic forced through a default-deny
   egress proxy.
