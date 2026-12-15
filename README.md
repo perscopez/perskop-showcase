@@ -141,7 +141,7 @@ credentials. Compose does not provision these prerequisites.
 
 ## Known limitations
 
-- Single user, single token. No multi-tenant auth or per-client scopes.
+- Single-user gateway with a shared owner token. Registered nodes use their own node tokens, and sandbox model requests use one-time task-scoped tokens. No multi-tenant authentication.
 - No rate limiting on the API; it is meant to sit behind localhost or a tunnel.
 - Some user-facing strings are in Turkish.
 - The desktop app has no automated tests and no TypeScript type check yet.
