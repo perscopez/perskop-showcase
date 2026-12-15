@@ -27,9 +27,9 @@ talk to the same gateway, so they share one memory.
   containers (read-only root, all capabilities dropped, resource limits,
   internal network only) with outbound traffic forced through a default-deny
   egress proxy.
-- **Connectors**: Gmail (sync, drafts, approved send, unsubscribe), Google
-  Calendar, iCloud CalDAV and ICS feeds, with OAuth PKCE and encrypted token
-  storage.
+- **Connectors**: Gmail (sync, drafts, approved send, unsubscribe) and Google
+  Calendar use OAuth PKCE and encrypted token storage. iCloud CalDAV uses an
+  app-specific password, and ICS feeds are subscribed to by URL.
 - **Telegram bot**: allowlisted users, streaming progress, daily morning and
   calendar briefs scheduled with run leases.
 - **Multi-device tasks**: a laptop can register as a node, claim tasks and
@@ -119,8 +119,12 @@ Tests:
 
 Desktop app: see [apps/perskop-desktop/README.md](apps/perskop-desktop/README.md).
 
-Docker: copy `.env.example` to `.env` at the repository root, create
-`services/gateway/.env`, then `docker compose -f docker-compose.perskop.yml up -d --build`.
+Docker: copy `.env.example` to `.env` at the repository root and create
+`services/gateway/.env`. Set a generated `PERSKOP_EXECUTOR_TOKEN` in the root
+`.env` and a separate generated `PERSKOP_API_TOKEN` in `services/gateway/.env`.
+On Linux, create `services/gateway/data` and make it writable by the
+container's `node` user (UID/GID 1000). Then run
+`docker compose -f docker-compose.perskop.yml up -d --build`.
 The gateway is published on `127.0.0.1` only.
 Before running a sandbox task, build the local `perskop-coding-sandbox:v1` image from
 `services/sandbox-executor/Dockerfile.sandbox` and configure the provider CLI and
