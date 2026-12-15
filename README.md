@@ -52,7 +52,8 @@ talk to the same gateway, so they share one memory.
 
 ```mermaid
 flowchart TD
-  C[Telegram / desktop / CLI / web panel] -->|bearer token| G[Gateway: Fastify]
+  C[Desktop / CLI / web panel] -->|bearer token| G[Gateway: Fastify]
+  G <-->|"bot polling; user-ID allowlist"| T["Telegram Bot API"]
   G --> DB[(SQLite: memory, tasks, approvals, connectors)]
   G --> P[Provider CLIs on host or OpenAI-compatible endpoint]
   G --> X[Sandbox executor]
