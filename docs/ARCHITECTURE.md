@@ -22,8 +22,9 @@ share the same memory and task history.
 
 ### services/gateway
 
-TypeScript, Fastify 5, better-sqlite3. Everything except `/api/health` and the
-OAuth callbacks requires a bearer token.
+TypeScript, Fastify 5, better-sqlite3. API requests require a bearer token except
+`/api/health` and the OAuth callbacks. The static web panel loads without a
+token; its API calls still authenticate.
 
 | Area | Modules | What it does |
 | --- | --- | --- |
