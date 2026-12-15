@@ -99,8 +99,10 @@ you want the CLI-based providers.
 cd services/gateway
 cp .env.example .env        # set PERSKOP_API_TOKEN at minimum
 npm install
-npm run dev                 # http://127.0.0.1:8787 (set HOST=127.0.0.1 for local use)
+HOST=127.0.0.1 node --env-file=.env --import tsx --watch src/index.ts   # http://127.0.0.1:8787
 ```
+
+In the second terminal, set `PERSKOP_API_TOKEN` to the same value as in `.env`:
 
 ```bash
 curl http://127.0.0.1:8787/api/health
