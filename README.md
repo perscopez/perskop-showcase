@@ -122,6 +122,9 @@ Desktop app: see [apps/perskop-desktop/README.md](apps/perskop-desktop/README.md
 Docker: copy `.env.example` to `.env` at the repository root, create
 `services/gateway/.env`, then `docker compose -f docker-compose.perskop.yml up -d --build`.
 The gateway is published on `127.0.0.1` only.
+Before running a sandbox task, build the local `perskop-coding-sandbox:v1` image from
+`services/sandbox-executor/Dockerfile.sandbox` and configure the provider CLI and
+credentials. Compose does not provision these prerequisites.
 
 ## Security defaults
 
