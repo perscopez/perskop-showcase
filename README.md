@@ -1,12 +1,14 @@
 # perskop
 
-A self-hosted, single-user AI assistant. One small gateway keeps memory, tasks,
+**A self-hosted, single-user AI assistant gateway: one shared memory and one approval-gated, sandboxed execution layer behind Telegram, desktop, CLI and web clients.**
+
+One small gateway keeps memory, tasks,
 mail and calendar in SQLite and routes each request to an AI CLI you are
 already logged into (Codex, Cursor Agent, OpenCode, Antigravity) or to any
 OpenAI-compatible endpoint. Telegram, a desktop app, a CLI and a web panel all
 talk to the same gateway, so they share one memory.
 
-> **Status: prototype.** I use it as a personal tool and it is still changing.
+> **Status: prototype.** No screenshots or hosted demo. I use it as a personal tool and it is still changing.
 > It is published as a code sample, not as a supported product.
 
 ## Features
@@ -48,15 +50,15 @@ talk to the same gateway, so they share one memory.
 
 ## Architecture
 
-```
- Telegram / desktop / CLI / web panel
-                │  bearer token
-                ▼
-        gateway (Fastify) ──► SQLite: memory, tasks, approvals, connectors
-          │        │
-          │        └──► provider CLIs on the host  or  OpenAI-compatible endpoint
-          ▼
-   sandbox-executor ──► throwaway containers ──► egress proxy ──► allowlisted hosts
+```mermaid
+flowchart TD
+  C[Telegram / desktop / CLI / web panel] -->|bearer token| G[Gateway: Fastify]
+  G --> DB[(SQLite: memory, tasks, approvals, connectors)]
+  G --> P[Provider CLIs on host or OpenAI-compatible endpoint]
+  G --> X[Sandbox executor]
+  X --> K[Throwaway containers]
+  K --> E[Egress proxy, default-deny]
+  E --> H[Allowlisted hosts]
 ```
 
 More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -137,7 +139,7 @@ The gateway is published on `127.0.0.1` only.
 - `npm audit` still reports issues that need major upgrades (Electron, zod,
   `@fastify/static`).
 
-## How it was built
+## Built with AI coding tools — my role
 
 I designed and directed this project and built it with AI coding assistants
 (Claude Code and Codex): I set the architecture, requirements and security
