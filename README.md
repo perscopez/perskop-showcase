@@ -41,7 +41,7 @@ talk to the same gateway, so they share one memory.
 
 | Part | Tech |
 | --- | --- |
-| Gateway | Node 22, TypeScript, Fastify 5, better-sqlite3 (FTS5), zod, grammy, imapflow |
+| Gateway | Node 22+ (local quickstart; Node 20 in Docker), TypeScript, Fastify 5, better-sqlite3 (FTS5), zod, grammy, imapflow |
 | Sandbox executor | Node, Docker Engine API |
 | Egress proxy | Node `http`/`net`, no dependencies |
 | Desktop | Electron, React 19, Vite 6, Tailwind CSS 4, streamdown |
